@@ -17,6 +17,7 @@ function App() {
             />
           }
         />
+        
         <Route path="/auth-callback" element={<AuthCallbackPage />} />
 
         <Route element={<MainLayout />}>
