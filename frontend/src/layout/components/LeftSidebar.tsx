@@ -4,9 +4,10 @@ import { SignedIn } from "@clerk/clerk-react";
 import { HomeIcon, Library, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ScrollArea } from "../../components/ui/scroll-area.tsx";
+import PlaylistSkeleton from "@/components/skeletons/PlaylistSkeleton.tsx";
 
 export default function LeftSidebar() {
-  const isLoading = true;
+  const isLoading = false;
 
   return (
     <div className="min-h-full flex flex-col gap-2">
@@ -57,11 +58,8 @@ export default function LeftSidebar() {
 
         <ScrollArea className="h-[calc(100vh-30px)]">
           <div className="space-y-2">
-            {isLoading ? (
-              <PlaylistSkeleton></PlaylistSkeleton>
-            ) : ()}
+            {isLoading ? <PlaylistSkeleton /> : "Some Music"}
           </div>
-
         </ScrollArea>
       </div>
     </div>
