@@ -5,9 +5,17 @@ import { HomeIcon, Library, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ScrollArea } from "../../components/ui/scroll-area.tsx";
 import PlaylistSkeleton from "@/components/skeletons/PlaylistSkeleton.tsx";
+import { useMusicStore } from "@/stores/useMusicStore.ts";
+import { useEffect } from "react";
 
 export default function LeftSidebar() {
-  const isLoading = false;
+  const { albums, fetchAlbums, isLoading } = useMusicStore();
+
+  useEffect(() => {
+    fetchAlbums();
+  }, [fetchAlbums]);
+
+  console.log({ albums });
 
   return (
     <div className="min-h-full flex flex-col gap-2">
@@ -58,7 +66,30 @@ export default function LeftSidebar() {
 
         <ScrollArea className="h-[calc(100vh-30px)]">
           <div className="space-y-2">
-            {isLoading ? <PlaylistSkeleton /> : "Some Music"}
+            {isLoading ? (
+              <PlaylistSkeleton />
+            ) : (
+              albums.map((album) => (
+                <Link
+                  to={`/albums/${album._id}`}
+                  key={album._id}
+                  className="p-2 hover:bg-zinc-800 rounded-md flex ic gap-3 group cursor-pointer"
+                >
+                  <img
+                    src={album.imageUrl}
+                    alt="Playlist img"
+                    className="size-12 rounded-md flex-shrink-0 object-cover"
+                  />
+
+                  <div className=" flex-1 min-w-0 hidden md:block">
+                    <p className="font-medium truncate">{album.title}</p>
+                    <p className="text-sm text-zinc-400 truncate">
+                      Album • {album.artist}
+                    </p>
+                  </div>
+                </Link>
+              ))
+            )}
           </div>
         </ScrollArea>
       </div>
